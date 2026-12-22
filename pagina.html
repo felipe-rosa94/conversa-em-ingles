@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conversa em Inglês</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Conversa em Inglês</h1>
+  <button id="go" class="acao">Iniciar</button>
+  <button id="float">Janela flutuante</button>
+  <button id="fim">Encerrar</button>
+  <button id="nova">Nova conversa</button>
+  <button id="ctxb">Contexto</button>
+  <button id="histb">Histórico</button>
+  <button id="palb">Palavras</button>
+  <button id="help">Como usar</button>
+  <button id="dl" hidden>Baixar o tradutor</button>
+</header>
+<div id="info"><div id="meter" role="img" aria-label="Nível do som"><i></i></div><span id="msg" role="status">Parado. Clique em Iniciar, escolha “Tela inteira” e ligue o áudio do sistema.</span></div>
+
+<div id="live">
+  <main id="main">
+    <div id="log">
+      <div class="row ex ult"><time>Exemplo</time><p class="pt">O que você fez no fim de semana?</p><p class="en">What did you do this weekend?</p></div>
+      <div id="now" aria-hidden="true"><p id="npt"></p><p id="nen" class="en"></p></div>
+    </div>
+  </main>
+  <button id="down" hidden>Ir para o mais recente</button>
+
+  <div id="palavra" hidden><p id="paltxt" aria-live="polite"></p><button type="button" id="palx" aria-label="Fechar">×</button></div>
+
+  <section id="resp" hidden>
+    <p id="eno" lang="en" aria-live="polite"></p>
+    <p id="som" hidden></p>
+    <div id="acoes">
+      <button type="button" id="ver" class="acao" hidden>Ver resposta</button>
+      <button type="button" id="hear">F3 Ouvir</button>
+      <button type="button" id="cpen">Copiar</button>
+      <button type="button" id="treinar">Treinar</button>
+    </div>
+    <div id="opts" hidden></div>
+  </section>
+
+  <div id="menu" hidden>
+    <label>Modo <select id="modo"><option value="aula">Aula</option><option value="amigos">Amigos</option></select></label>
+    <label>Perfil (pessoa ou turma) <input id="perfil" list="perfis" maxlength="60" placeholder="ex.: Aula com a professora"></label>
+    <datalist id="perfis"></datalist>
+    <label class="chk"><input type="checkbox" id="auto"> Resposta automática (F6)</label>
+    <label class="chk" id="dical"><input type="checkbox" id="dica"> Mostrar só uma dica primeiro</label>
+    <label class="chk" id="globall"><input type="checkbox" id="global"> Atalhos globais: F1 a F4 e F6 funcionam fora do Chrome</label>
+    <button type="button" id="corrigir">Corrigir o inglês que escrevi no campo</button>
+    <div id="fast"></div>
+  </div>
+
+  <form id="bar" autocomplete="off">
+    <input id="pt" aria-label="Sua ideia em português" placeholder="Sua ideia em português…">
+    <button type="button" id="sug" class="acao">F1<span> Criar</span></button>
+    <button type="button" id="mic">F2<span> Ditar</span></button>
+    <button type="button" id="autob" hidden title="Resposta automática ligada. Clique para desligar.">AUTO</button>
+    <button type="button" id="menub" aria-label="Mais opções" aria-expanded="false">⋯</button>
+    <button type="button" id="minb" aria-label="Minimizar" hidden>–</button>
+  </form>
+</div>
+
+<dialog id="dlg">
+  <h2 tabindex="-1" autofocus>Como usar com fone</h2>
+  <ol><li>Clique em <b>Iniciar</b>. O Chrome abre a janela de compartilhamento.</li><li>Escolha <b>Tela inteira</b>, clique na sua tela e ligue <b>Compartilhar também o áudio do sistema</b>.</li><li>Clique em Compartilhar. A imagem não é gravada nem enviada: a página usa só o som.</li><li>Clique em <b>Janela flutuante</b> para deixar a legenda por cima do Teams, Meet, Zoom, Discord ou WhatsApp.</li></ol>
+  <h3>Como responder</h3>
+  <p>Aperte <b>F1</b> para o Claude criar três respostas. Clique na que quiser e leia o inglês em voz alta. A linha de baixo mostra como se pronuncia.</p>
+  <p>Para dizer algo específico, escreva ou dite (<b>F2</b>) a ideia em português e aperte F1. Onde aparecer ___, complete você. Para ditar, fique no mudo na chamada.</p>
+  <p>Só entra na conversa salva a resposta que você escolher: clicando nela, ouvindo ou copiando. Seu microfone não é registrado.</p>
+  <h3>Atalhos</h3>
+  <p>F1 criar · F2 ditar · F3 ouvir · F4 minimizar a janela flutuante · F6 resposta automática · Alt+1, 2, 3 escolher · Esc cancelar ou limpar.</p>
+  <h3>Estudar</h3>
+  <p>Clique em uma palavra em inglês na legenda para ver o significado e guardar. Em <b>Palavras</b> você revisa e exporta para o Anki. <b>Treinar</b> ouve você lendo a resposta e marca as palavras que não entendeu.</p>
+  <h3>Se o Claude não responder</h3>
+  <p>As respostas usam o Claude Code deste computador, com a sua conta. Se faltar, abra o PowerShell e rode <b>irm https://claude.ai/install.ps1 | iex</b>. Depois rode <b>claude</b>, faça login e abra o Iniciar.cmd de novo.</p>
+  <h3>Se a barrinha não se mexer</h3>
+  <p>O Chrome ouve a saída padrão do Windows. No app da chamada, escolha como alto-falante o mesmo fone que aparece no ícone de som da barra de tarefas.</p>
+  <h3>Para onde vai a conversa</h3>
+  <p>O navegador envia o áudio ao serviço de voz dele para virar texto. A legenda é traduzida no seu computador. Respostas, resumos e significados vão para o Claude. As conversas que você salvar ficam na pasta <b>conversas</b>. Avise a outra pessoa antes de salvar.</p>
+  <button data-fecha>Fechar</button>
+</dialog>
+
+<dialog id="ctx">
+  <h2 id="ctxh">Contexto</h2>
+  <p>Quanto mais fatos aqui, melhores as respostas. O Claude só deve usar o que estiver escrito, e o que faltar vira ___.</p>
+  <textarea id="notes" rows="10" maxlength="4000" aria-label="Contexto"></textarea>
+  <button data-fecha>Pronto</button>
+</dialog>
+
+<dialog id="ask">
+  <h2 id="askh">Salvar a conversa?</h2>
+  <label>Perfil (opcional) <input id="askp" list="perfis" maxlength="60"></label>
+  <p id="aske" role="alert"></p>
+  <div class="linha"><button id="asksim" class="acao">Salvar</button><button id="asknao">Não salvar</button><button id="askx">Cancelar</button></div>
+</dialog>
+
+<dialog id="hist">
+  <h2>Histórico</h2>
+  <input id="busca" type="search" placeholder="Buscar nas conversas" aria-label="Buscar nas conversas">
+  <ul id="lista"></ul>
+  <div id="conv" hidden>
+    <div class="linha"><input id="cnome" aria-label="Nome da conversa"><button id="cren">Renomear</button></div>
+    <label>Resumo <textarea id="cres" rows="5" maxlength="4000" placeholder="O Claude cria o resumo logo depois de salvar. Você pode corrigir."></textarea></label>
+    <pre id="ctexto"></pre>
+    <div class="linha"><button id="ccont" class="acao">Continuar conversa</button><button id="cguarda">Guardar resumo</button><button id="ccopia">Copiar</button><button id="capaga">Apagar</button></div>
+  </div>
+  <p id="histe" role="alert"></p>
+  <button data-fecha>Fechar</button>
+</dialog>
+
+<dialog id="pal">
+  <h2>Palavras guardadas</h2>
+  <div id="card" hidden><p id="cfrente"></p><p id="cfrase"></p><p id="cverso" hidden></p><div class="linha"><button id="cvira" class="acao">Mostrar</button><button id="cprox">Próxima</button></div></div>
+  <ul id="pals"></ul>
+  <div class="linha"><button id="revisar">Revisar</button><button id="anki">Exportar para o Anki</button><button data-fecha>Fechar</button></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
